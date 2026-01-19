@@ -30,7 +30,7 @@ public class Counter {
         this.count = 0;
     }
 
-    public void run() {
+    public void run() throws InterruptedException{
 
         do {
 
@@ -39,6 +39,8 @@ public class Counter {
               참고: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#sleep(java.time.Duration)
             */
 
+            Thread.sleep(1000);
+
             count++;
 
                          /* TODO #5 현재 카운트 값을 로그로 출력합니다.
@@ -46,6 +48,7 @@ public class Counter {
                 스레드 이름은 Thread.currentThread().getName()으로 가져옵니다.
                 예시: "name:my-thread, count:1"
              */
+            System.out.printf("%s %d",Thread.currentThread().getName(),count);
 
         } while (count < countMaxSize);
     }
