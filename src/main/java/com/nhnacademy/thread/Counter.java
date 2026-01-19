@@ -21,11 +21,13 @@ public class Counter {
 
     public Counter(long countMaxSize) {
         // TODO #1 countMaxSize가 0보다 작으면 IllegalArgumentException 예외를 발생시킵니다.
-
+        if(countMaxSize < 0 ){
+            throw new IllegalArgumentException();
+        }
         // TODO #2 this.countMaxSize 필드를 초기화합니다.
-
+        this.countMaxSize = countMaxSize;
         // TODO #3 this.count 값을 0으로 초기화합니다.
-
+        this.count = 0;
     }
 
     public void run() {
