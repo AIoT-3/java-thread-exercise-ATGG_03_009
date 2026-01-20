@@ -19,9 +19,9 @@ public class AlertDaemon extends Thread {
 
     public AlertDaemon() {
         // TODO #1 - setDaemon() 메서드를 사용하여 이 스레드를 데몬 스레드로 설정합니다.
-
+        setDaemon(true);
         // TODO #2 - 이 스레드의 이름을 "alert-daemon"으로 설정합니다.
-
+        setName("alert-daemon");
 
         // ShutdownHook: JVM이 종료되기 직전에 실행되는 스레드입니다.
         // 프로그램의 정상/비정상 종료 시 필요한 리소스 정리나 로그 기록 등을 처리하며,
@@ -29,6 +29,7 @@ public class AlertDaemon extends Thread {
         Runtime.getRuntime().addShutdownHook(
                 new Thread(() -> {
                     // TODO #3 JVM 종료 시점에 AlertDaemon 스레드가 종료되었음을 알리는 적절한 메시지를 출력합니다.
+                    System.out.println("AlertDaemon ShutDown");
                 })
         );
     }
@@ -36,6 +37,15 @@ public class AlertDaemon extends Thread {
     @Override
     public void run() {
         // TODO #4 1초 간격으로 Alert 데몬 메시지를 지속적으로 출력합니다.
+        try{
+            while(true){
+                System.out.println("Alert daemon running");
+                Thread.sleep(1000);
+            }
+        }catch(InterruptedException e){
+            Thread.currentThread().interrupt();
+
+        }
     }
 
 }
