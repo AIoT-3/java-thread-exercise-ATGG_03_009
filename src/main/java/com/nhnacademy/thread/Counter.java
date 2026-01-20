@@ -48,7 +48,7 @@ public class Counter {
                 스레드 이름은 Thread.currentThread().getName()으로 가져옵니다.
                 예시: "name:my-thread, count:1"
              */
-            System.out.printf("%s %d",Thread.currentThread().getName(),count);
+            System.out.printf("name:%s, count:%d",Thread.currentThread().getName(),count);
 
         } while (count < countMaxSize);
     }
