@@ -45,6 +45,8 @@ public class App
         threadD.setPriority(1);
         threadE.setPriority(1);
 
+
+
         //TODO#5 threadA ~ E 를 시작 합니다.
         threadA.start();
         threadB.start();
