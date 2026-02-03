@@ -50,6 +50,12 @@ public class CounterThread {
             3. 카운트는 1부터 countMaxSize까지 증가합니다.
             4. 스레드 이름은 this.getName()으로 가져옵니다(Thread 클래스 상속).
          */
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        
 
         do {
 
