@@ -20,16 +20,14 @@ import lombok.extern.slf4j.Slf4j;
  * 두 개의 독립적인 카운터 스레드를 생성하고 실행하는 예제입니다.
  */
 @Slf4j
-public class App
-{
+public class App {
     /**
      * 애플리케이션의 진입점
      * 두 개의 CounterHandler를 생성하고 별도의 스레드에서 실행합니다.
-     * 
+     *
      * @param args 명령행 인자(사용하지 않음)
      */
-    public static void main( String[] args )
-    {
+    public static void main(String[] args) {
         // CounterHandler 객체를 생성합니다. 최대 카운트 값(countMaxSize)을 10으로 설정합니다.
         CounterHandler counterHandlerA = new CounterHandler(10L);
         // threadA 생성 시 counterHandlerA 객체를 생성자 매개변수로 전달합니다.
@@ -56,12 +54,9 @@ public class App
 
         // TODO #1 메인 스레드가 threadA, threadB가 종료될 때까지 대기합니다. Thread.yield()를 사용합니다.
 
-        try {
-            threadA.join();
-            threadB.join();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+        do {
+            Thread.yield();
+        } while (threadA.isAlive() || threadB.isAlive());
         // threadA, threadB가 종료되면 'Application exit!' 메시지를 출력합니다.
         log.debug("Application exit!");
 
