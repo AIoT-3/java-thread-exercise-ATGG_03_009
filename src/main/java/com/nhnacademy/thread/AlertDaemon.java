@@ -41,9 +41,11 @@ public class AlertDaemon extends Thread {
             while(true){
                 System.out.println("Alert daemon running");
                 Thread.sleep(1000);
+
             }
         }catch(InterruptedException e){
             Thread.currentThread().interrupt();
+            throw new RuntimeException(e);
 
         }
     }
