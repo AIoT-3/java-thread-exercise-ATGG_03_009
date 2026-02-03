@@ -45,6 +45,13 @@ public class CounterHandler extends Thread{
          */
 
         do {
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+
+            System.out.printf("thread:%s, count:%d",Thread.currentThread().getName(),count);
 
 
         } while (count < countMaxSize);
