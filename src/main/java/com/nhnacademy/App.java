@@ -69,6 +69,7 @@ public class App
         log.debug("threadB 상태: {}", threadB.getState());
 
         // TODO #11 'Application exit!' 메시지를 출력합니다.
-        System.out.println("Application exit!");
+//        System.out.println("Application exit!"); log.debug를 쓰는게 컴퓨터가 부담이 덜간다
+        log.debug("Application exit!");
     }
 }
