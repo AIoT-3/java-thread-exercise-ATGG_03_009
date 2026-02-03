@@ -45,7 +45,7 @@ public class App
         log.debug("threadB-state:{}", threadB.getState());
 
         // TODO #1 메인 스레드에서 3초 후 threadA에 인터럽트를 발생시킵니다.
-
+        
         // TODO #3 메인 스레드가 threadA, threadB가 종료될 때까지 대기합니다. Thread.yield()를 사용합니다.
 
         // threadA와 threadB의 현재 상태를 출력합니다.
