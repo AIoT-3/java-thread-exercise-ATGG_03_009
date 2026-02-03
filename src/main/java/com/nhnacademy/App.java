@@ -52,19 +52,23 @@ public class App
 
         // TODO #8 threadA 작업이 완료될 때까지 메인 스레드가 대기하도록 합니다.
         try{
-            Thread.join();
+            threadA.join();
         }catch(InterruptedException e){
             throw new RuntimeException();
         }
         log.debug("threadA 상태: {}", threadA.getState());
 
         // TODO #9 threadB의 start() 메서드를 호출하여 스레드를 실행합니다.
-
+        threadB.start();
         // TODO #10 threadB 작업이 완료될 때까지 메인 스레드가 대기하도록 합니다.
-
+        try{
+            threadB.join();
+        }catch(InterruptedException e){
+            throw new RuntimeException();
+        }
         log.debug("threadB 상태: {}", threadB.getState());
 
         // TODO #11 'Application exit!' 메시지를 출력합니다.
-
+        System.out.println("Application exit!");
     }
 }
