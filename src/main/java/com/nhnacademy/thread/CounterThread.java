@@ -30,9 +30,12 @@ public class CounterThread {
         // TODO #2 name이 null이거나 공백 문자열인 경우 IllegalArgumentException을 발생시킵니다.
 
         // TODO #3 countMaxSize가 0 이하인 경우 IllegalArgumentException을 발생시킵니다.
-
-
-        this.setName(name);
+        if(name == null){
+            throw new IllegalArgumentException();
+        }
+        if(countMaxSize <=0){
+            throw new IllegalArgumentException();
+        }
         this.countMaxSize = countMaxSize;
         this.count = 0;
     }
