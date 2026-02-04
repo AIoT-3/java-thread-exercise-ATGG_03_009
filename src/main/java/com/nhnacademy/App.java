@@ -49,7 +49,6 @@ public class App
 
         // TODO #7 threadA의 start() 메서드를 호출하여 스레드를 실행합니다.
         threadA.start();
-
         // TODO #8 threadA 작업이 완료될 때까지 메인 스레드가 대기하도록 합니다.
         try{
             threadA.join();
