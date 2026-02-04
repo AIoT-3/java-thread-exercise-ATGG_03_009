@@ -43,7 +43,7 @@ public class CounterThread extends Thread{
     @Override
     public void run() {
 
-                 /* TODO #4 run 메서드 구현:
+        /* TODO #4 run 메서드 구현:
             1. 1초 간격으로 카운트를 증가시키고 로그를 출력합니다(Thread.sleep(1000) 사용).
             2. 출력 형식: "thread:[스레드명], count:[카운트값]"
                예시: "thread:my-thread, count:1"
@@ -58,7 +58,7 @@ public class CounterThread extends Thread{
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
-            System.out.printf("thread:%s, count:%d\n","my-thread",count);
+            System.out.printf("thread:%s, count:%d\n",Thread.currentThread().getName(),count);
         } while (count < countMaxSize);
     }
 }
