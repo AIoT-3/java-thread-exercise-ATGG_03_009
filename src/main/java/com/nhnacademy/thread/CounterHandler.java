@@ -51,8 +51,10 @@ public class CounterHandler implements Runnable  {
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
-            count++;
-            log.debug("thread:{},count:{}",Thread.currentThread().getName(),count);
+            synchronized (this){
+                count++;
+                log.debug("thread:{},count:{}",Thread.currentThread().getName(),count);
+            }
         }while (count<countMaxSize);
     }
 }

@@ -29,20 +29,25 @@ public class App
 
         // TODO #3 threadA의 이름을 'my-counter-A'로 설정합니다.
         threadA.setName("my-counter-A");
+
         // TODO #4 threadB 생성 시 동일한 counterHandler 객체를 생성자 매개변수로 전달합니다.
         Thread threadB = new Thread(counterHandler);
 
         // TODO #5 threadB의 이름을 'my-counter-B'로 설정합니다.
         threadB.setName("my-counter-B");
+
         // TODO #7 threadA의 start() 메서드를 호출하여 스레드를 실행합니다.
-        try{
+//        try{
+        threadA.setPriority(Thread.MAX_PRIORITY);
+        threadB.setPriority(Thread.MIN_PRIORITY);
             threadA.start();
-            Thread.sleep(100);
+//            Thread.sleep(100);
             // TODO #8 threadB의 start() 메서드를 호출하여 스레드를 실행합니다.
             threadB.start();
-        }catch (InterruptedException e){
-            throw new RuntimeException();
-        }
+
+//        }catch (InterruptedException e){
+//            throw new RuntimeException();
+//        }
 
     }
 }
