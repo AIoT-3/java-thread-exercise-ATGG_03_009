@@ -15,7 +15,7 @@ package com.nhnacademy.thread;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-public class CounterHandler implements Runnable  {
+public class CounterHandler extends Object implements Runnable {
     /** 스레드 동기화를 위한 모니터 객체 */
     private final Object monitor;
     private final long countMaxSize;
