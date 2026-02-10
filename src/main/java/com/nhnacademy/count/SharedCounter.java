@@ -74,9 +74,6 @@ public class SharedCounter {
             mutex.unlock();
         }
 
-
-
-
     }
 
     /**
@@ -86,6 +83,9 @@ public class SharedCounter {
      * @return 증가된 카운트 값
      */
     public long increaseAndGet() {
+        if(mutex.tryLock()){
+
+        }
         /* TODO #1-3 카운트를 1 증가시키고(count = count + 1) 증가된 값을 반환합니다.
            1-2와 같이 mutex를 이용하여 동기화를 구현합니다.
         */
