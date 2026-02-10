@@ -12,10 +12,11 @@
 
 package com.nhnacademy.thread;
 
+import lombok.Builder;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-public class Counter {
+public class Counter implements Runnable{
     private final long countMaxSize;
     private long count;
 
@@ -29,8 +30,8 @@ public class Counter {
         // TODO #3 this.count 값을 0으로 초기화합니다.
         this.count = 0;
     }
-
-    public void run() throws InterruptedException {
+    @Override
+    public void run() {
 
         do {
 
@@ -39,7 +40,11 @@ public class Counter {
               참고: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#sleep(java.time.Duration)
             */
 
-            Thread.sleep(1000);
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
 
             count++;
 
@@ -48,7 +53,7 @@ public class Counter {
                 스레드 이름은 Thread.currentThread().getName()으로 가져옵니다.
                 예시: "name:my-thread, count:1"
              */
-            System.out.printf("name:%s, count:%d", Thread.currentThread().getName(), count);
+            System.out.printf("name:%s, count:%d\n", Thread.currentThread().getName(), count);
 
         } while (count < countMaxSize);
     }
