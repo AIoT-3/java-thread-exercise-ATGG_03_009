@@ -26,6 +26,9 @@ public class App {
 
         Thread.currentThread().setName("my-thread");
         Counter counter = new Counter(10);
-        counter.run();
+//        counter.run();
+        Thread thread = new Thread(counter);
+        thread.setName("counter thread");
+        thread.start();
     }
 }

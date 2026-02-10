@@ -18,7 +18,7 @@ import lombok.extern.slf4j.Slf4j;
  * 지정된 최대값까지 카운트를 증가시키는 카운터 클래스
  */
 @Slf4j
-public class Counter {
+public class Counter implements  Runnable{
     private final long countMaxSize;
     private long count;
 
@@ -31,7 +31,7 @@ public class Counter {
         this.countMaxSize = countMaxSize;
         this.count = 0L;
     }
-
+    @Override
     public void run() {
         do {
             try {
