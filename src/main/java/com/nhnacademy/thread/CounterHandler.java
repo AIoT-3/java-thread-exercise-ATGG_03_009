@@ -54,14 +54,17 @@ public class CounterHandler implements Runnable {
                 log.debug("스레드: {}, 상태: {}, 카운트: {}", Thread.currentThread().getName(), Thread.currentThread().getState(), count);
             } catch (InterruptedException e) {
                 log.debug("스레드: {}, 상태: {}, 인터럽트 발생", Thread.currentThread().getName(), Thread.currentThread().getState());
-                throw new RuntimeException("스레드가 인터럽트되었습니다.", e);
+                // 자원해지코드작성
+                Thread.interrupted();
+//                break;
+//                throw new RuntimeException("스레드가 인터럽트되었습니다.", e);
             }
 
         // TODO #2 현재 스레드의 isInterrupted() 상태가 false일 때만 반복문을 실행하도록 조건을 추가하세요.
             if (Thread.interrupted()){
                 break;
             }
-        } while (count < countMaxSize);
+        } while (count < countMaxSize || !Thread.interrupted());
 
     }
 }
