@@ -49,10 +49,12 @@ public class SharedCounter {
      *
      * @return 현재 카운트 값
      */
-    public long getCount() {
+    public synchronized long getCount() {
+        synchronized (this){
+            return count;
+        }
         // TODO #1-2 count를 반환합니다.
 
-        return count;
     }
 
     /**
@@ -62,8 +64,12 @@ public class SharedCounter {
      */
     public long increaseAndGet() {
         // TODO #1-3 count를 1 증가시키고(count = count + 1) 증가된 count를 반환합니다.
-        count++;
-        return count;
+        synchronized (this){
+            count++;
+            return count;
+        }
+
+
     }
 
     /**
@@ -73,7 +79,10 @@ public class SharedCounter {
      */
     public long decreaseAndGet() {
         // TODO #1-4 count를 1 감소시키고(count = count - 1) 감소된 count를 반환합니다.
-        count--;
-        return count;
+        synchronized (this){
+            count--;
+            return count;
+        }
+
     }
 }
